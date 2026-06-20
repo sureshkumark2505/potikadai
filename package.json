@@ -1,0 +1,21 @@
+{
+  "name": "quickkadai",
+  "version": "1.0.0",
+  "description": "QuickKadai Hyperlocal Commerce SaaS Prototype",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "keywords": [
+    "hyperlocal",
+    "saas",
+    "qr-code",
+    "micro-purchases"
+  ],
+  "author": "",
+  "license": "ISC"
+}

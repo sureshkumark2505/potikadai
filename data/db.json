@@ -1,0 +1,146 @@
+{
+  "shops": [
+    {
+      "id": "test-verify-store-4601",
+      "name": "Test Verify Store",
+      "owner": "Tester Bob",
+      "phone": "9999999999",
+      "address": "Test Tech Park",
+      "deliveryRadius": 2,
+      "deliveryFee": 15,
+      "minDeliveryOrder": 40,
+      "categories": [
+        "Milk & Dairy",
+        "Snacks",
+        "Beverages",
+        "Toiletries",
+        "Grocery",
+        "Chocolates",
+        "Household Items"
+      ]
+    },
+    {
+      "id": "test-verify-store-4609",
+      "name": "Test Verify Store",
+      "owner": "Tester Bob",
+      "phone": "9999999999",
+      "address": "Test Tech Park",
+      "deliveryRadius": 2,
+      "deliveryFee": 15,
+      "minDeliveryOrder": 40,
+      "categories": [
+        "Milk & Dairy",
+        "Snacks",
+        "Beverages",
+        "Toiletries",
+        "Grocery",
+        "Chocolates",
+        "Household Items"
+      ]
+    }
+  ],
+  "inventories": {
+    "test-verify-store-4601": [
+      {
+        "id": "p_csv_1_6434",
+        "name": "Britannia Bourbon",
+        "price": 10,
+        "category": "Snacks",
+        "icon": "🍪",
+        "available": true
+      },
+      {
+        "id": "p_csv_2_6435",
+        "name": "Amul Butter 100g",
+        "price": 56,
+        "category": "Milk & Dairy",
+        "icon": "🥛",
+        "available": true
+      },
+      {
+        "id": "p_csv_3_6435",
+        "name": "Rin Detergent bar",
+        "price": 10,
+        "category": "Household Items",
+        "icon": "🧼",
+        "available": true
+      }
+    ],
+    "test-verify-store-4609": [
+      {
+        "id": "p_csv_1_7193",
+        "name": "Britannia Bourbon",
+        "price": 10,
+        "category": "Snacks",
+        "icon": "🍪",
+        "available": true
+      },
+      {
+        "id": "p_csv_2_7193",
+        "name": "Amul Butter 100g",
+        "price": 56,
+        "category": "Milk & Dairy",
+        "icon": "🥛",
+        "available": true
+      },
+      {
+        "id": "p_csv_3_7193",
+        "name": "Rin Detergent bar",
+        "price": 10,
+        "category": "Household Items",
+        "icon": "🧼",
+        "available": true
+      }
+    ]
+  },
+  "orders": [
+    {
+      "id": "1001",
+      "shopId": "test-verify-store-4601",
+      "customerName": "Verify Customer",
+      "customerPhone": "9888888888",
+      "items": [
+        {
+          "productId": "p_csv_1_6434",
+          "name": "Britannia Bourbon",
+          "price": 10,
+          "quantity": 2
+        },
+        {
+          "productId": "p_csv_3_6435",
+          "name": "Rin Detergent bar",
+          "price": 10,
+          "quantity": 1
+        }
+      ],
+      "total": 30,
+      "status": "completed",
+      "deliveryOption": "pickup",
+      "timestamp": "2026-06-14T14:40:36.439Z"
+    },
+    {
+      "id": "1002",
+      "shopId": "test-verify-store-4609",
+      "customerName": "Verify Customer",
+      "customerPhone": "9888888888",
+      "items": [
+        {
+          "productId": "p_csv_1_7193",
+          "name": "Britannia Bourbon",
+          "price": 10,
+          "quantity": 2
+        },
+        {
+          "productId": "p_csv_3_7193",
+          "name": "Rin Detergent bar",
+          "price": 10,
+          "quantity": 1
+        }
+      ],
+      "total": 30,
+      "status": "packing",
+      "deliveryOption": "pickup",
+      "timestamp": "2026-06-14T14:45:17.204Z"
+    }
+  ]
+}

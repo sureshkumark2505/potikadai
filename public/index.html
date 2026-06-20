@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuickKadai - A QR-powered micro-ordering SaaS prototype for neighborhood shops to eliminate counter queues and enable instant pickups.">
+  <title>QuickKadai | QR-Powered Hyperlocal Commerce SaaS</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- QRCode.js Library from CDN for Dynamic QR Code Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- App Header / Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo" id="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Quick<span>Kadai</span></span>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><button class="nav-btn active" data-target="landing-section">SaaS Landing</button></li>
+          <li><button class="nav-btn" data-target="shop-section" id="nav-shop">Shopkeeper Console</button></li>
+          <li><button class="nav-btn" data-target="customer-section" id="nav-customer">Customer App</button></li>
+          <li><button class="nav-btn highlight-btn" data-target="demo-section" id="nav-demo">⚡ Live Demo Split</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Areas -->
+  <main class="app-main">
+
+    <!-- SECTION 1: SAAS LANDING PAGE -->
+    <section id="landing-section" class="tab-content active">
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="badge">Hyperlocal Commerce SaaS Prototype</span>
+          <h1>Empower Neighborhood Shops to Accept <span>Micro-Orders</span></h1>
+          <p class="hero-lead">
+            A QR-powered pre-ordering SaaS platform designed for local kirana and mom-and-pop stores. 
+            Eliminate counter queues, enable instant pickups, and bring digital convenience to tiny daily purchases.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="switchToTab('demo-section')">Try Live Split Demo</button>
+            <button class="btn btn-secondary" onclick="switchToTab('shop-section')">Open Shopkeeper Portal</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="landing-card-stack">
+            <div class="landing-card card-1">
+              <div class="card-header"><span class="icon">🥛</span> Milk & Dairy</div>
+              <div class="card-body">
+                <p>Nandini Milk (500ml)</p>
+                <span class="price">₹27.00</span>
+              </div>
+            </div>
+            <div class="landing-card card-2">
+              <div class="card-header"><span class="icon">🧴</span> Toiletries</div>
+              <div class="card-body">
+                <p>Clinic Plus Sachet</p>
+                <span class="price">₹1.00</span>
+              </div>
+            </div>
+            <div class="landing-card card-3">
+              <div class="card-header"><span class="icon">🍫</span> Chocolates</div>
+              <div class="card-body">
+                <p>Dairy Milk Small</p>
+                <span class="price">₹10.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problem vs Solution Matrix -->
+      <div class="section-container">
+        <h2 class="section-title">The Micro-Purchase Problem</h2>
+        <div class="grid-columns cols-2">
+          <div class="comparison-card bad">
+            <h3>Existing Quick-Commerce Apps</h3>
+            <ul>
+              <li>❌ Minimum order values (₹99 - ₹199)</li>
+              <li>❌ High delivery & platform charges (₹15 - ₹40)</li>
+              <li>❌ Focus on bulk purchases; no tiny orders</li>
+              <li>❌ Expensive, complex inventory systems</li>
+              <li>❌ Urban-only coverage; ignore villages/towns</li>
+            </ul>
+          </div>
+          <div class="comparison-card good">
+            <h3>QuickKadai USP</h3>
+            <ul>
+              <li>✅ Supports micro-orders down to ₹1 sachets</li>
+              <li>✅ Pickup-focused; zero delivery/platform fees</li>
+              <li>✅ 30-second cash-and-carry pickup flow</li>
+              <li>✅ Ultra-simple inventory (manual / CSV uploader)</li>
+              <li>✅ Empowers small shops in towns, villages & colleges</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Grid -->
+      <div class="section-container bg-darken">
+        <h2 class="section-title">Core Platform Features</h2>
+        <div class="grid-columns cols-3">
+          <div class="feature-box">
+            <div class="feature-icon">🔌</div>
+            <h3>QR-Based Ordering</h3>
+            <p>Customers scan a custom store QR flyer. No app install required—opens instantly in the browser.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">📁</div>
+            <h3>Simple CSV Upload</h3>
+            <p>No complex SKU entry. Shopkeepers simply drag and drop an Excel-exported CSV to populate their catalog.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">🔔</div>
+            <h3>SSE Real-Time Alerts</h3>
+            <p>Instant audio-visual order notifications for shopkeepers and live order status progress updates for customers.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">🥛</div>
+            <h3>Visual Catalog</h3>
+            <p>Large touch-friendly product icons and checkbox checkout, catering to all digital literacy levels.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">🚴</div>
+            <h3>1-2 Km Delivery Option</h3>
+            <p>Enable local delivery through shop employees or neighborhood riders for orders serving nearby apartments.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">📊</div>
+            <h3>SaaS Analytics</h3>
+            <p>Subscription and transaction revenue models with analytical insights on sales, inventory, and demand forecasting.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing Plans -->
+      <div class="section-container">
+        <h2 class="section-title">SaaS Pricing Plans</h2>
+        <div class="grid-columns cols-3">
+          <div class="pricing-card">
+            <h3>Starter</h3>
+            <div class="price">₹199<span>/month</span></div>
+            <p>Best for small street-side stalls.</p>
+            <ul>
+              <li>Up to 50 active items</li>
+              <li>Sleek Store Flyer & QR</li>
+              <li>Standard Live Dashboard</li>
+              <li>Self-Pickup flow only</li>
+            </ul>
+            <button class="btn btn-secondary-outline">Choose Starter</button>
+          </div>
+          <div class="pricing-card featured">
+            <div class="featured-badge">Most Popular</div>
+            <h3>Growth</h3>
+            <div class="price">₹299<span>/month</span></div>
+            <p>For standard neighborhood grocery shops.</p>
+            <ul>
+              <li>Up to 250 active items</li>
+              <li>Excel CSV inventory upload</li>
+              <li>Live Dashboard & sound alerts</li>
+              <li>Self-Pickup + Delivery features</li>
+            </ul>
+            <button class="btn btn-primary">Start 7-Day Trial</button>
+          </div>
+          <div class="pricing-card">
+            <h3>Enterprise</h3>
+            <div class="price">₹499<span>/month</span></div>
+            <p>For larger supermarkets & franchise stores.</p>
+            <ul>
+              <li>Unlimited active items</li>
+              <li>Multiple shop terminals</li>
+              <li>AI Demand Prediction dashboard</li>
+              <li>Customer Insights & exports</li>
+            </ul>
+            <button class="btn btn-secondary-outline">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SHOPKEEPER PORTAL -->
+    <section id="shop-section" class="tab-content">
+      <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+          <div class="shop-selector-area">
+            <label for="shop-selector-dropdown">Current Store</label>
+            <select id="shop-selector-dropdown" class="select-field">
+              <!-- Dynamically populated -->
+            </select>
+            <button class="btn btn-xs btn-primary-outline" id="btn-trigger-register-modal">+ Register New Store</button>
+          </div>
+          <ul class="sidebar-menu">
+            <li><button class="sidebar-btn active" data-tab="shop-orders-tab">📦 Live Orders <span class="badge-count" id="orders-badge">0</span></button></li>
+            <li><button class="sidebar-btn" data-tab="shop-inventory-tab">🗂️ Manage Inventory</button></li>
+            <li><button class="sidebar-btn" data-tab="shop-qr-tab">🖨️ Store QR Flyer</button></li>
+            <li><button class="sidebar-btn" data-tab="shop-analytics-tab">📊 Analytics & Sales</button></li>
+          </ul>
+          <div class="sidebar-footer">
+            <p class="status-indicator connected"><span class="dot"></span> Live Sync Active</p>
+          </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <div class="dashboard-viewport">
+          
+          <!-- Tab 2.1: Live Orders -->
+          <div id="shop-orders-tab" class="dashboard-tab active">
+            <div class="tab-header">
+              <h2>Live Order Management</h2>
+              <div class="audio-toggle">
+                <label class="switch">
+                  <input type="checkbox" id="order-sound-toggle" checked>
+                  <span class="slider round"></span>
+                </label>
+                <span>Sound Alerts On</span>
+              </div>
+            </div>
+            
+            <div class="orders-board">
+              <!-- Pending Column -->
+              <div class="order-column" id="col-pending">
+                <div class="column-header warning">Pending <span class="col-count">0</span></div>
+                <div class="column-cards" id="cards-pending">
+                  <!-- Order cards here -->
+                </div>
+              </div>
+
+              <!-- Packing Column -->
+              <div class="order-column" id="col-packing">
+                <div class="column-header info">Packing <span class="col-count">0</span></div>
+                <div class="column-cards" id="cards-packing">
+                  <!-- Order cards here -->
+                </div>
+              </div>
+
+              <!-- Ready Column -->
+              <div class="order-column" id="col-ready">
+                <div class="column-header success">Ready <span class="col-count">0</span></div>
+                <div class="column-cards" id="cards-ready">
+                  <!-- Order cards here -->
+                </div>
+              </div>
+
+              <!-- Completed Column -->
+              <div class="order-column" id="col-completed">
+                <div class="column-header muted">Completed <span class="col-count">0</span></div>
+                <div class="column-cards" id="cards-completed">
+                  <!-- Order cards here -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2.2: Manage Inventory -->
+          <div id="shop-inventory-tab" class="dashboard-tab">
+            <div class="tab-header">
+              <h2>Store Inventory Catalog</h2>
+              <div class="inventory-actions">
+                <button class="btn btn-secondary" id="btn-show-csv-upload">📤 Bulk Upload (Excel/CSV)</button>
+                <button class="btn btn-primary" id="btn-add-item-modal">+ Add Item</button>
+              </div>
+            </div>
+
+            <!-- CSV Upload Panel (Hidden by default) -->
+            <div id="csv-upload-panel" class="inventory-subpanel hidden">
+              <h3>Bulk Upload Products via Excel CSV</h3>
+              <p class="instructions">
+                Upload or drag & drop a CSV file with your product listing.
+                CSV columns should contain: <strong>Product, Price, Category</strong>.
+              </p>
+              
+              <div class="csv-dropzone" id="csv-drop-zone">
+                <span class="dropzone-icon">📁</span>
+                <span class="dropzone-text">Drag & drop your CSV file here, or click to browse</span>
+                <input type="file" id="csv-file-input" accept=".csv" class="hidden">
+              </div>
+
+              <div class="csv-manual-paste">
+                <label for="csv-paste-textarea">Or Paste CSV Content:</label>
+                <textarea id="csv-paste-textarea" rows="5" class="textarea-field" placeholder="Product,Price,Category&#10;Milk Packet,30,Milk & Dairy&#10;Lays Chips,10,Snacks&#10;Clinic Plus Shampoo,1,Toiletries"></textarea>
+              </div>
+
+              <div class="subpanel-actions">
+                <button class="btn btn-primary" id="btn-process-csv">Process CSV Data</button>
+                <button class="btn btn-secondary-outline" id="btn-close-csv">Cancel</button>
+              </div>
+            </div>
+
+            <!-- Inventory Table -->
+            <div class="table-wrapper">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>Availability</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-table-body">
+                  <!-- Loaded dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 2.3: Store QR Flyer -->
+          <div id="shop-qr-tab" class="dashboard-tab">
+            <div class="tab-header">
+              <h2>Your Custom QR Flyer</h2>
+            </div>
+            
+            <div class="qr-layout">
+              <div class="qr-flyer-preview theme-blue" id="printable-flyer">
+                <div class="flyer-header">
+                  <div class="flyer-logo">⚡ QuickKadai</div>
+                  <h3 id="flyer-shop-name">Ganesh Kirana & General Store</h3>
+                  <p class="flyer-subtitle">Pre-Order Essentials • Instant Pickup</p>
+                </div>
+                
+                <div class="flyer-body">
+                  <div class="qr-container">
+                    <div id="qrcode"></div>
+                  </div>
+                  <div class="flyer-steps">
+                    <div class="step"><span class="step-num">1</span> Scan QR Code</div>
+                    <div class="step"><span class="step-num">2</span> Select Checklist Items</div>
+                    <div class="step"><span class="step-num">3</span> Pick Up In 30 Seconds!</div>
+                  </div>
+                </div>
+                
+                <div class="flyer-footer">
+                  <p>Powered by QuickKadai SaaS</p>
+                  <small id="flyer-shop-url">store.quickkadai.com/ganesh-store</small>
+                </div>
+              </div>
+
+              <div class="qr-actions-panel">
+                <h3>Flyer Configurations</h3>
+                <p>Print this flyer and paste it outside your shop counter. Customers can pre-order while walking to the shop or standing at a distance.</p>
+                <div class="form-group">
+                  <label>Flyer Color Theme</label>
+                  <div class="theme-picker">
+                    <button class="color-btn active" data-color="blue" style="background-color: #3b82f6;"></button>
+                    <button class="color-btn" data-color="violet" style="background-color: #8b5cf6;"></button>
+                    <button class="color-btn" data-color="emerald" style="background-color: #10b981;"></button>
+                    <button class="color-btn" data-color="crimson" style="background-color: #ef4444;"></button>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="window.print()">🖨️ Print Custom Flyer</button>
+                <button class="btn btn-secondary-outline btn-block" id="btn-quick-open-customer">📱 Open Catalog in Customer App</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2.4: Analytics -->
+          <div id="shop-analytics-tab" class="dashboard-tab">
+            <div class="tab-header">
+              <h2>Store Analytics Dashboard</h2>
+            </div>
+            
+            <div class="grid-columns cols-3 mb-4">
+              <div class="stat-card">
+                <span class="stat-icon">💰</span>
+                <div class="stat-details">
+                  <h3>Total Earnings</h3>
+                  <p class="stat-value" id="analytic-revenue">₹0.00</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-icon">📦</span>
+                <div class="stat-details">
+                  <h3>Total Orders</h3>
+                  <p class="stat-value" id="analytic-orders">0</p>
+                </div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-icon">📈</span>
+                <div class="stat-details">
+                  <h3>Avg Order Value</h3>
+                  <p class="stat-value" id="analytic-avg-order">₹0.00</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-columns cols-2">
+              <div class="chart-card">
+                <h3>Category-Wise Order Frequency</h3>
+                <div class="chart-container" id="category-chart-bars">
+                  <!-- Custom SVG/CSS bar graph will go here -->
+                </div>
+              </div>
+              <div class="chart-card">
+                <h3>Frequently Purchased Items (Micro-Orders)</h3>
+                <div class="table-wrapper">
+                  <table class="inventory-table">
+                    <thead>
+                      <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Times Ordered</th>
+                      </tr>
+                    </thead>
+                    <tbody id="top-products-body">
+                      <!-- Loaded dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CUSTOMER PORTAL -->
+    <section id="customer-section" class="tab-content">
+      <div class="simulator-layout">
+        
+        <!-- Phone Device Frame -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <!-- Status Bar -->
+            <div class="phone-status-bar">
+              <span class="phone-time">19:45</span>
+              <div class="phone-status-icons">
+                <span>📶</span>
+                <span>🛜</span>
+                <span>🔋 98%</span>
+              </div>
+            </div>
+            
+            <!-- Phone Header -->
+            <div class="phone-header">
+              <button class="phone-back-btn hidden" id="phone-back-btn">⬅</button>
+              <h3 id="phone-title">Scan QuickKadai QR</h3>
+              <div class="phone-cart-badge hidden" id="phone-cart-icon">🛒 <span class="badge" id="phone-cart-count">0</span></div>
+            </div>
+
+            <!-- Phone Body Viewport -->
+            <div class="phone-body" id="phone-viewport">
+              
+              <!-- Screen 3.1: QR Scanner Simulator -->
+              <div id="screen-qr-scanner" class="phone-screen-view active">
+                <div class="scanner-header">
+                  <span class="scanner-icon">📸</span>
+                  <h3>Point Camera at Store QR</h3>
+                  <p>Or select a registered store below to simulate the QR scan:</p>
+                </div>
+                <div class="scanner-aim-box">
+                  <div class="scanner-line"></div>
+                </div>
+                <div class="scanner-selector-area">
+                  <label for="scanner-shop-select">Simulate Scanning Store:</label>
+                  <select id="scanner-shop-select" class="select-field">
+                    <!-- Populated dynamically -->
+                  </select>
+                  <button class="btn btn-primary btn-block" id="btn-simulate-scan">Scan & Open Catalog</button>
+                </div>
+              </div>
+
+              <!-- Screen 3.2: Store Catalog Checklist -->
+              <div id="screen-catalog" class="phone-screen-view">
+                <div class="catalog-shop-banner">
+                  <h2 id="catalog-shop-name">Ganesh Kirana & General Store</h2>
+                  <p id="catalog-shop-address">Opposite Hostel Block A</p>
+                </div>
+                
+                <!-- Category Tabs (Horizontal Scrollable) -->
+                <div class="phone-category-scroll" id="catalog-category-scroll">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <div class="phone-search-bar">
+                  <input type="text" id="phone-product-search" placeholder="Search essential items...">
+                </div>
+
+                <!-- Product Checklist Grid -->
+                <div class="product-checklist" id="catalog-product-list">
+                  <!-- Populated dynamically -->
+                </div>
+
+                <!-- Floating Bottom Cart Bar -->
+                <div class="floating-cart-bar hidden" id="floating-cart-bar">
+                  <div class="cart-summary">
+                    <span id="floating-cart-total-qty">0 items</span>
+                    <span class="cart-total" id="floating-cart-total-price">₹0.00</span>
+                  </div>
+                  <button class="btn btn-xs btn-white" id="btn-phone-checkout">Place Order ⚡</button>
+                </div>
+              </div>
+
+              <!-- Screen 3.3: Checkout & Details -->
+              <div id="screen-checkout" class="phone-screen-view">
+                <h3>Confirm Your Pre-Order</h3>
+                <div class="checkout-summary-box">
+                  <div class="checkout-items-list" id="checkout-items-list">
+                    <!-- List items -->
+                  </div>
+                  <div class="summary-total">
+                    <span>Total Bill:</span>
+                    <strong id="checkout-total-price">₹0.00</strong>
+                  </div>
+                </div>
+
+                <form id="checkout-form" class="checkout-form">
+                  <div class="form-group">
+                    <label for="cust-name">Your Name</label>
+                    <input type="text" id="cust-name" class="input-field" placeholder="e.g. Ramesh Kumar" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cust-phone">Mobile Number</label>
+                    <input type="tel" id="cust-phone" class="input-field" placeholder="e.g. 9876543211" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Collection Preference</label>
+                    <div class="radio-group">
+                      <label class="radio-label">
+                        <input type="radio" name="delivery-opt" value="pickup" checked>
+                        <span>🚶 Self-Pickup (Free)</span>
+                      </label>
+                      <label class="radio-label" id="delivery-radio-option">
+                        <input type="radio" name="delivery-opt" value="delivery">
+                        <span>🛵 Home Delivery (+₹15)</span>
+                      </label>
+                    </div>
+                  </div>
+                  
+                  <div class="checkout-instructions">
+                    <p>💡 No payment needed now. Pay via UPI, Cash, or Card when collecting pre-packed items at the counter.</p>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-block">Confirm Pre-Order ⚡</button>
+                </form>
+              </div>
+
+              <!-- Screen 3.4: Order Tracking Progress -->
+              <div id="screen-tracking" class="phone-screen-view">
+                <div class="tracking-header">
+                  <div class="success-icon">🎉</div>
+                  <h3 id="tracking-title">Order #1025 Reserved</h3>
+                  <p class="shop-name-lead" id="tracking-shop-name">Ganesh Kirana & General Store</p>
+                </div>
+
+                <!-- Progress Stepper -->
+                <div class="stepper">
+                  <div class="step-item active" id="step-placed">
+                    <div class="step-point">1</div>
+                    <div class="step-label">
+                      <strong>Order Placed</strong>
+                      <p>Sent to shopkeeper</p>
+                    </div>
+                  </div>
+                  <div class="step-item" id="step-packing">
+                    <div class="step-point">2</div>
+                    <div class="step-label">
+                      <strong>Packing Items</strong>
+                      <p>Shopkeeper is preparing packet</p>
+                    </div>
+                  </div>
+                  <div class="step-item" id="step-ready">
+                    <div class="step-point">3</div>
+                    <div class="step-label">
+                      <strong>Ready for Collection</strong>
+                      <p>Skip queue, pay & pick up!</p>
+                    </div>
+                  </div>
+                  <div class="step-item" id="step-completed">
+                    <div class="step-point">4</div>
+                    <div class="step-label">
+                      <strong>Transaction Completed</strong>
+                      <p>Thanks for shopping local</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="order-bill-summary">
+                  <h4>Bill Details:</h4>
+                  <div id="tracking-items-list" class="tracking-items-mini">
+                    <!-- Items -->
+                  </div>
+                  <div class="bill-total-bar">
+                    <span>Total Amount due:</span>
+                    <strong id="tracking-total-bill">₹0.00</strong>
+                  </div>
+                </div>
+
+                <div class="tracking-action-box" id="tracking-pickup-action-box">
+                  <div class="otp-badge">OTP: <strong id="tracking-order-otp">--</strong></div>
+                  <p class="action-text">Show this screen, scan UPI or pay cash at counter, and collect your packed goods.</p>
+                </div>
+
+                <button class="btn btn-secondary-outline btn-block" id="btn-tracking-new-order">Place Another Order</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="simulator-instructions">
+          <h3>Customer Mobile Simulator</h3>
+          <p>This panel simulates a customer's experience scanning the shop flyer QR code with their mobile device.</p>
+          <div class="guide-box">
+            <h4>💡 How to use:</h4>
+            <ol>
+              <li>Select a store or register a new one.</li>
+              <li>Add essentials by clicking checkboxes (e.g. Nandini Milk, Shampoo).</li>
+              <li>Checkout by providing details.</li>
+              <li>Watch the live tracking progress bar update in real-time when the shopkeeper changes the status in the console!</li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: SPLIT-SCREEN LIVE DEMO -->
+    <section id="demo-section" class="tab-content">
+      <div class="split-screen-header">
+        <h2>⚡ Split-Screen Interactive Live Demo</h2>
+        <p>Witness real-time synchronization between the Customer App (Mobile Simulator, Right) and the Shopkeeper Console (Left). Place an order on the right, and see it instantly pop up on the left with audio-visual alerts!</p>
+      </div>
+      
+      <div class="split-screen-grid">
+        <!-- Left Pane: Shopkeeper Portal Embed -->
+        <div class="split-pane pane-shopkeeper" id="split-pane-shopkeeper-mount">
+          <!-- The shopkeeper portal will clone or adapt its contents here -->
+        </div>
+
+        <!-- Right Pane: Customer Portal Phone Embed -->
+        <div class="split-pane pane-customer" id="split-pane-customer-mount">
+          <!-- The customer phone simulator will mount here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODALS -->
+
+  <!-- Modal 1: Register Store -->
+  <div class="modal-overlay hidden" id="register-shop-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Register New Neighborhood Shop</h3>
+        <button class="close-btn" id="btn-close-register-modal">×</button>
+      </div>
+      <form id="register-shop-form" class="modal-form">
+        <div class="form-group">
+          <label for="new-shop-name">Shop Name *</label>
+          <input type="text" id="new-shop-name" class="input-field" placeholder="e.g. Balaji Mini Supermarket" required>
+        </div>
+        <div class="form-group">
+          <label for="new-shop-owner">Owner Name *</label>
+          <input type="text" id="new-shop-owner" class="input-field" placeholder="e.g. Ramesh Patel" required>
+        </div>
+        <div class="form-group">
+          <label for="new-shop-phone">Mobile Number *</label>
+          <input type="tel" id="new-shop-phone" class="input-field" placeholder="e.g. 9887766554" required>
+        </div>
+        <div class="form-group">
+          <label for="new-shop-address">Shop Address</label>
+          <input type="text" id="new-shop-address" class="input-field" placeholder="e.g. Near Girls Hostel Gate, Sector 4">
+        </div>
+        <div class="grid-columns cols-2">
+          <div class="form-group">
+            <label for="new-shop-radius">Delivery Radius (km)</label>
+            <input type="number" id="new-shop-radius" class="input-field" placeholder="e.g. 1.5" step="0.1" value="1.5">
+          </div>
+          <div class="form-group">
+            <label for="new-shop-min">Min Order for Del. (₹)</label>
+            <input type="number" id="new-shop-min" class="input-field" placeholder="e.g. 50" value="50">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary-outline" id="btn-cancel-register">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Store & QR</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add Inventory Item -->
+  <div class="modal-overlay hidden" id="add-item-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Add Product to Inventory</h3>
+        <button class="close-btn" id="btn-close-item-modal">×</button>
+      </div>
+      <form id="add-item-form" class="modal-form">
+        <div class="form-group">
+          <label for="item-name">Product Name *</label>
+          <input type="text" id="item-name" class="input-field" placeholder="e.g. Britannia Bourbon" required>
+        </div>
+        <div class="grid-columns cols-2">
+          <div class="form-group">
+            <label for="item-price">Price (₹) *</label>
+            <input type="number" id="item-price" class="input-field" placeholder="10" min="0.5" step="0.5" required>
+          </div>
+          <div class="form-group">
+            <label for="item-category">Category *</label>
+            <select id="item-category" class="select-field" required>
+              <option value="Milk & Dairy">🥛 Milk & Dairy</option>
+              <option value="Snacks">🍪 Snacks</option>
+              <option value="Beverages">🥤 Beverages</option>
+              <option value="Toiletries">🧴 Toiletries</option>
+              <option value="Grocery">🌾 Grocery</option>
+              <option value="Chocolates">🍫 Chocolates</option>
+              <option value="Household Items">🧼 Household Items</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary-outline" id="btn-cancel-item">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Order Details View -->
+  <div class="modal-overlay hidden" id="order-details-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Order details - #<span id="detail-order-id">1001</span></h3>
+        <button class="close-btn" id="btn-close-details-modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="customer-info-box">
+          <p>👤 <strong>Customer:</strong> <span id="detail-cust-name">John Doe</span></p>
+          <p>📞 <strong>Phone:</strong> <span id="detail-cust-phone">9999999999</span></p>
+          <p>🛵 <strong>Delivery:</strong> <span id="detail-delivery-option">Self-Pickup</span></p>
+          <p>📅 <strong>Placed At:</strong> <span id="detail-timestamp">2026-06-14</span></p>
+        </div>
+        
+        <h4>Items Ordered:</h4>
+        <div class="table-wrapper">
+          <table class="item-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="detail-items-body">
+              <!-- Dynamically populated -->
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" style="text-align: right; font-weight: bold;">Grand Total:</td>
+                <td style="font-weight: bold;" id="detail-grand-total">₹0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="order-status-updater-box">
+          <label>Update Live Status:</label>
+          <div class="status-btn-group">
+            <button class="btn btn-warning" id="btn-status-packing">📦 Start Packing</button>
+            <button class="btn btn-success" id="btn-status-ready">🟢 Mark Ready</button>
+            <button class="btn btn-primary" id="btn-status-complete">✔️ Mark Handed Over</button>
+            <button class="btn btn-danger-outline" id="btn-status-cancel">❌ Cancel Order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio objects for simulated browser sounds -->
+  <audio id="sound-new-order" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav" preload="auto"></audio>
+  <audio id="sound-success" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav" preload="auto"></audio>
+
+  <!-- Application Logic JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>
